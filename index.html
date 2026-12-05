@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BiGeo: greenhouse vegetables for Hyderabad, harvested to order</title>
+  <meta name="description" content="BiGeo takes a buyer's order first, plans the harvest across nearby greenhouse farms, collects it on one truck route, grades it at one pack point and delivers to Hyderabad within a day.">
+  <meta name="theme-color" content="#1D5C47">
+  <meta property="og:title" content="BiGeo: greenhouse vegetables for Hyderabad, harvested to order">
+  <meta property="og:description" content="Order first, harvest second. One planned truck route makes small greenhouse farms worth the trip.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Telugu:wdth,wght@75..100,500..700&family=Hind:wght@400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- shared SVG symbols -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="stamp-ink" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.55" result="mask"/>
+        <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+      </filter>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="M4.5 12.8 L9.6 17.6 L19.8 5.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="scissors" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="17.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 8.2 L21 18.5 M8.4 15.8 L21 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="mark" href="#top" aria-label="BiGeo, back to top">
+        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 29 L16 15 L24 22 L32 10" fill="none" stroke="#C1272D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="8" cy="29" r="2.6" fill="currentColor"/><circle cx="16" cy="15" r="2.6" fill="currentColor"/><circle cx="24" cy="22" r="2.6" fill="currentColor"/><circle cx="32" cy="10" r="2.6" fill="currentColor"/>
+        </svg>
+        <span class="mark-name">BiGeo</span>
+        <span class="mark-sub">Collection trip sheet</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav" aria-label="Main">
+        <a href="#day">How it works</a>
+        <a href="#buyers">Buyers</a>
+        <a href="#farmers">Farmers</a>
+        <a href="#why">Why us</a>
+        <a href="#now">Status</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="serial" aria-hidden="true">Nº 000001</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO: office copy ============ -->
+    <section class="sheet sheet-office hero" id="top" aria-labelledby="hero-h">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-h">Greenhouse vegetables for Hyderabad, harvested to your order.</h1>
+          <p class="lede">We take your order first, plan the harvest across nearby greenhouse farms to fill it, collect everything on one truck route, grade it at one pack point and deliver it within a day.</p>
+          <p class="lede lede-2">Farmers know their buyer, their rate and their pickup time before they harvest.</p>
+
+          <form class="slip" id="order" aria-labelledby="slip-h" novalidate>
+            <div class="perforation" aria-hidden="true"><svg class="scissors"><use href="#scissors"/></svg></div>
+            <div class="slip-body">
+              <h2 class="slip-h" id="slip-h">Buyer's order slip</h2>
+              <div class="slip-fields">
+                <label class="field">
+                  <span class="field-label">Crop</span>
+                  <select name="crop" required>
+                    <option value="Cucumber">Cucumber</option>
+                    <option value="Capsicum">Capsicum</option>
+                    <option value="Tomato">Tomato</option>
+                    <option value="A mix of crops">A mix</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">kg per day</span>
+                  <input name="kg" type="number" inputmode="numeric" min="10" step="10" placeholder="100" required>
+                </label>
+                <label class="field">
+                  <span class="field-label">We are a</span>
+                  <select name="buyer">
+                    <option value="quick-commerce seller">Quick-commerce seller</option>
+                    <option value="restaurant group">Restaurant group</option>
+                    <option value="retail chain">Retail chain</option>
+                    <option value="other buyer">Other</option>
+                  </select>
+                </label>
+              </div>
+              <div class="slip-actions">
+                <button class="btn" type="submit">Plan a trial order</button>
+                <p class="slip-note" id="slip-note" role="status">Opens an email to us with your slip filled in.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="manifest" aria-labelledby="manifest-h" data-impeccable-ignore="hard-offset-shadow">
+          <div class="manifest-head">
+            <h2 class="manifest-title" id="manifest-h">Tomorrow's collection</h2>
+            <dl class="manifest-meta">
+              <div><dt>Order</dt><dd class="hand">Cucumber, capsicum, tomato</dd></div>
+              <div><dt>Route</dt><dd class="hand">Cluster 1, route A</dd></div>
+              <div><dt>Trucks out</dt><dd class="hand">6:30 am</dd></div>
+            </dl>
+          </div>
+
+          <table class="manifest-table">
+            <thead>
+              <tr><th scope="col">Stop</th><th scope="col">Farm</th><th scope="col" class="col-village">Village</th><th scope="col">Crop</th><th scope="col" class="num">kg</th><th scope="col" class="num">Pickup</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="print num">1</td><td class="hand ink" style="--d:0">GH-07</td><td class="hand ink col-village" style="--d:0">Mulugu</td><td class="hand ink" style="--d:0">Cucumber</td><td class="hand ink num" style="--d:0">42</td><td class="hand ink num" style="--d:0">6:35</td></tr>
+              <tr><td class="print num">2</td><td class="hand ink" style="--d:1">GH-12</td><td class="hand ink col-village" style="--d:1">Wargal</td><td class="hand ink" style="--d:1">Cucumber</td><td class="hand ink num" style="--d:1">38</td><td class="hand ink num" style="--d:1">6:48</td></tr>
+              <tr><td class="print num">3</td><td class="hand ink" style="--d:2">GH-03</td><td class="hand ink col-village" style="--d:2">Wargal</td><td class="hand ink" style="--d:2">Capsicum</td><td class="hand ink num" style="--d:2">55</td><td class="hand ink num" style="--d:2">7:02</td></tr>
+              <tr><td class="print num">4</td><td class="hand ink" style="--d:3">GH-19</td><td class="hand ink col-village" style="--d:3">Gajwel</td><td class="hand ink" style="--d:3">Tomato</td><td class="hand ink num" style="--d:3">30</td><td class="hand ink num" style="--d:3">7:20</td></tr>
+              <tr><td class="print num">5</td><td class="hand ink" style="--d:4">GH-21</td><td class="hand ink col-village" style="--d:4">Gajwel</td><td class="hand ink" style="--d:4">Tomato</td><td class="hand ink num" style="--d:4">47</td><td class="hand ink num" style="--d:4">7:31</td></tr>
+              <tr><td class="print num">6</td><td class="hand ink" style="--d:5">GH-09</td><td class="hand ink col-village" style="--d:5">Mulugu</td><td class="hand ink" style="--d:5">Capsicum</td><td class="hand ink num" style="--d:5">40</td><td class="hand ink num" style="--d:5">7:49</td></tr>
+            </tbody>
+          </table>
+
+          <div class="totals">
+            <div class="total"><span class="total-label">Collected</span><span class="hand ink total-val" style="--d:6">252 kg</span></div>
+            <div class="total"><span class="total-label">Driven</span><span class="hand ink total-val" style="--d:6">31 km</span></div>
+            <div class="total total-key"><span class="total-label">kg per km</span><span class="hand ink total-val" style="--d:7">8.1</span></div>
+          </div>
+
+          <div class="stamp stamp-filled" aria-hidden="true"><span>Order filled</span><span class="stamp-small">Pack point, 9:10 am</span></div>
+
+          <p class="sample-note">Sample manifest with made-up numbers, to show how the planner works. No collection runs have happened yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="sheet sheet-office problem" aria-labelledby="problem-h">
+      <div class="wrap split">
+        <h2 id="problem-h">Good produce, small farms, no truck.</h2>
+        <div class="prose">
+          <p>A Kheyti greenhouse covers about a tenth of an acre. It protects the crop from heat, pests and bad rain, so the farmer gets clean, even produce week after week. Quick-commerce sellers, restaurants and retail chains want exactly this kind of produce.</p>
+          <p>But each farm grows too little for a buyer to collect on its own, and the farms are spread across many villages. A truck sent for 80&nbsp;kg loses money, so nobody sends one. The farmer sells to a local trader or at the mandi at that day's price, and the extra quality earns nothing. In India the farmer gets about a third of what a consumer pays for tomatoes.</p>
+          <p>The real cost is collection: how many kg a truck picks up for every km it drives. When pickups are planned close together, small farms become worth the trip.</p>
+
+          <div class="calc" role="img" aria-label="Collection cost: kilograms collected divided by kilometres driven. In the sample manifest, 252 kilograms over 31 kilometres is 8.1 kilograms per kilometre.">
+            <div class="calc-cell"><span class="calc-label">kg collected</span><span class="hand calc-val">252</span></div>
+            <span class="calc-op" aria-hidden="true">÷</span>
+            <div class="calc-cell"><span class="calc-label">km driven</span><span class="hand calc-val">31</span></div>
+            <span class="calc-op" aria-hidden="true">=</span>
+            <div class="calc-cell calc-result"><span class="calc-label">collection cost</span><span class="hand calc-val">8.1 kg/km</span></div>
+          </div>
+          <p class="calc-note">The one number that decides whether this works. Figures from the sample manifest above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DAY ============ -->
+    <section class="sheet sheet-office day" id="day" aria-labelledby="day-h">
+      <div class="wrap">
+        <div class="form-band">
+          <h2 id="day-h">How a day works</h2>
+          <p>From one evening's order to the next day's delivery, and a payday that never moves.</p>
+        </div>
+
+        <ol class="schedule">
+          <li class="band">
+            <time class="band-time">5–6 pm</time>
+            <div class="band-body">
+              <h3>Farmers say what's ready</h3>
+              <p>Farmers whose crop is ready get a WhatsApp message in Telugu and English asking how many kg they'll have by 7 am. They reply with a number, a short message or a voice note. Most use basic phones.</p>
+            </div>
+          </li>
+          <li class="band">
+            <time class="band-time">By 6 pm</time>
+            <div class="band-body">
+              <h3>Buyers order for tomorrow</h3>
+              <p>So many kg of cucumber, capsicum or tomato, at the rate set for that week.</p>
+            </div>
+          </li>
+          <li class="band">
+            <time class="band-time">Evening</time>
+            <div class="band-body">
+              <h3>The planner books farms and routes</h3>
+              <p>It picks the farms that fill each order at the lowest collection cost, usually the ready farms closest to the pack point, then joins them into the fewest truck routes within each vehicle's load limit. Each booked farmer gets the kg booked, the rate, the pickup time and the payment day. Farms not needed hear that tomorrow's order is full and sell through their usual channel.</p>
+            </div>
+          </li>
+          <li class="band">
+            <time class="band-time">6:30 am</time>
+            <div class="band-body">
+              <h3>Trucks run the routes</h3>
+              <p>Farmers keep crates at the gate, so each stop takes a few minutes.</p>
+            </div>
+          </li>
+          <li class="band">
+            <time class="band-time">Morning</time>
+            <div class="band-body">
+              <h3>Graded at one pack point</h3>
+              <p>Produce is graded, weighed, crated and labelled with the farm it came from.</p>
+            </div>
+          </li>
+          <li class="band">
+            <time class="band-time">Late morning</time>
+            <div class="band-body">
+              <h3>Delivered in Hyderabad</h3>
+              <p>Buyers receive graded lots with one invoice from BiGeo.</p>
+            </div>
+          </li>
+          <li class="band band-pay">
+            <time class="band-time">Each week</time>
+            <div class="band-body">
+              <h3>Farmers are paid by UPI</h3>
+              <p>On a fixed day each week, for everything collected.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ BUYERS: yellow copy ============ -->
+    <section class="sheet sheet-buyer" id="buyers" aria-labelledby="buyers-h">
+      <span class="copy-label" aria-hidden="true">Buyer's copy</span>
+      <div class="wrap split">
+        <div>
+          <h2 id="buyers-h">For buyers</h2>
+          <p class="intro">You pay us. We only harvest what you've already ordered.</p>
+        </div>
+        <div>
+          <ul class="checklist">
+            <li><svg class="box"><use href="#tick"/></svg><span><strong>Quick-commerce sellers</strong> who supply dark stores</span></li>
+            <li><svg class="box"><use href="#tick"/></svg><span><strong>Restaurant groups</strong> with several kitchens</span></li>
+            <li><svg class="box"><use href="#tick"/></svg><span><strong>Retail chains</strong> that receive at one warehouse</span></li>
+          </ul>
+          <dl class="terms">
+            <div><dt>You order</dt><dd>By 6 pm, for the next day</dd></div>
+            <div><dt>You pay</dt><dd>A weekly rate per kg for each crop and grade</dd></div>
+            <div><dt>You receive</dt><dd>Graded lots by late morning, with one invoice</dd></div>
+            <div><dt>If something's wrong</dt><dd>Every crate is logged with its farm, weight and grade, so we can trace it back to one greenhouse</dd></div>
+          </dl>
+          <a class="btn btn-quiet" href="#order">Fill in the order slip</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FARMERS: pink copy ============ -->
+    <section class="sheet sheet-farmer" id="farmers" aria-labelledby="farmers-h">
+      <span class="copy-label" aria-hidden="true">Farmer's copy</span>
+      <div class="wrap split">
+        <div>
+          <h2 id="farmers-h">For greenhouse farmers</h2>
+          <p class="telugu" lang="te">మీ పంటకు కొనుగోలుదారు ముందే సిద్ధం</p>
+          <p class="intro">You pay us nothing. We buy your produce at a rate agreed each week: the local mandi average plus a premium for grade A.</p>
+
+          <div class="booking" aria-label="Example booking confirmation">
+            <h3 class="booking-h">Booking confirmation</h3>
+            <dl>
+              <div><dt>Farm</dt><dd class="hand">GH-07, Mulugu</dd></div>
+              <div><dt>Booked</dt><dd class="hand">42 kg cucumber</dd></div>
+              <div><dt>Rate</dt><dd class="hand">This week's rate</dd></div>
+              <div><dt>Pickup</dt><dd class="hand">6:35 am, at your gate</dd></div>
+              <div><dt>Payment</dt><dd class="hand">Friday, by UPI</dd></div>
+            </dl>
+            <div class="stamp stamp-booked" aria-hidden="true"><span>Booked</span></div>
+            <p class="sample-note">Example. Sent on WhatsApp in Telugu and English.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="list-h">What we promise you</h3>
+          <ul class="checklist">
+            <li><svg class="box"><use href="#tick"/></svg><span>Every booking is confirmed before you harvest.</span></li>
+            <li><svg class="box"><use href="#tick"/></svg><span>Every pickup has a time.</span></li>
+            <li><svg class="box"><use href="#tick"/></svg><span>Payment always comes on the same day of the week, by UPI.</span></li>
+            <li><svg class="box"><use href="#tick"/></svg><span>Once we collect a crate, we pay for it, even if a buyer later cancels. That risk is ours, not yours.</span></li>
+          </ul>
+          <p class="small">We start with Kheyti greenhouse farmers in one cluster of villages near Hyderabad.</p>
+          <a class="btn btn-quiet" data-whatsapp href="https://wa.me/919390756095" rel="noopener">Message us on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY US ============ -->
+    <section class="sheet sheet-office diff" id="why" aria-labelledby="why-h">
+      <div class="wrap">
+        <div class="form-band">
+          <h2 id="why-h">Why we can do this</h2>
+          <p>Collection cost decides whether this works. Routing across villages is what we've worked on since 2023.</p>
+        </div>
+
+        <div class="split proof">
+          <div class="prose">
+            <p>BiGeo started by trying to fix rural addresses. In Telangana a delivery address often reads like <span class="hand">"near the temple, Bhoompally, Siddipet"</span>, and map apps can't find it. To solve that we built our own map of rural India from government data: every village, post office and pincode, each with coordinates.</p>
+            <p>That work showed us where the real problem was. Finding the village is the easy part. What's hard is making the trip pay. So we now use that map to plan truck routes over real village roads.</p>
+          </div>
+          <dl class="ledger" aria-label="Our rural location data">
+            <div><dt>Villages mapped</dt><dd class="hand">6,49,529</dd></div>
+            <div><dt>Post offices with coordinates</dt><dd class="hand">1,65,627</dd></div>
+            <div><dt>Pincodes with coordinates</dt><dd class="hand">19,559</dd></div>
+            <div><dt>States and UTs</dt><dd class="hand">36</dd></div>
+          </dl>
+        </div>
+
+        <div class="columns">
+          <div>
+            <h3>Order first, harvest second</h3>
+            <p>Most aggregators buy first and then look for buyers, which is how produce gets wasted and money gets lost. We only harvest what a buyer has already ordered.</p>
+          </div>
+          <div>
+            <h3>We know the villages</h3>
+            <p>Farm locations, village roads and distances are already in our data. The route planner works from real road distances, not straight lines on a map.</p>
+          </div>
+          <div>
+            <h3>Close to the farmer</h3>
+            <p>Kheyti is our partner. It knows the farmers, the crops and the harvest calendar, and its agronomy team keeps quality high.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BUILD: register ============ -->
+    <section class="sheet sheet-office build" id="build" aria-labelledby="build-h">
+      <div class="wrap">
+        <div class="form-band">
+          <h2 id="build-h">What we build</h2>
+          <p>Five tools, one for each hand the produce passes through.</p>
+        </div>
+        <table class="register">
+          <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Order desk</th><td>Where buyers place and track orders and see what will be delivered and when.</td></tr>
+            <tr><th scope="row">Harvest planner</th><td>Matches orders to ready farms, adds a margin for grading loss and keeps each farm's past yields, so forecasts improve over time.</td></tr>
+            <tr><th scope="row">Route planner</th><td>Works out truck routes from farm locations and real village road distances, using the Clarke-Wright savings method and then 2-opt to remove crossings. <span class="hand note-inline">A working demo runs on sample data.</span></td></tr>
+            <tr><th scope="row">Farmer line</th><td>Runs on WhatsApp in Telugu and English: harvest questions, bookings, pickup reminders and payment confirmations.</td></tr>
+            <tr><th scope="row">Pack point log</th><td>Records every crate's farm, weight and grade, so a buyer complaint can be traced back to one greenhouse.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="split money">
+          <h3>How we make money</h3>
+          <div class="prose">
+            <p>The buyer pays a weekly rate per kg for each crop and grade. We pay the farmer the local mandi average for that week plus a premium for grade A. Our margin is what's left after collection, grading, crates and transport to Hyderabad.</p>
+            <p>We'll publish margin figures only after real runs give us real ones. Any crop that loses money on our costs gets dropped.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATUS ============ -->
+    <section class="sheet sheet-office now" id="now" aria-labelledby="now-h">
+      <div class="wrap">
+        <div class="form-band">
+          <h2 id="now-h">Where we are now</h2>
+          <p>As of December 2026.</p>
+        </div>
+
+        <div class="status-grid">
+          <div>
+            <h3 class="list-h">Status report</h3>
+            <ul class="status">
+              <li class="done"><span class="box-mark"><svg><use href="#tick"/></svg></span>Rural address and routing tools, built 2023 to 2025</li>
+              <li class="done"><span class="box-mark"><svg><use href="#tick"/></svg></span>₹4.75 lakh in grants: ₹3.75 lakh through MeitY GENESIS, ₹1 lakh from IIT Hyderabad</li>
+              <li class="done"><span class="box-mark"><svg><use href="#tick"/></svg></span>Restarted in December 2026 around this one problem, founder full time</li>
+              <li class="done"><span class="box-mark"><svg><use href="#tick"/></svg></span>Planner demo live</li>
+              <li class="done"><span class="box-mark"><svg><use href="#tick"/></svg></span>Website live</li>
+              <li class="open"><span class="box-mark"></span>Buyers signed <span class="hand">none yet</span></li>
+              <li class="open"><span class="box-mark"></span>Collection runs completed <span class="hand">none yet</span></li>
+            </ul>
+            <p class="small">BiGeo paused in November 2025 and restarted in December 2026.</p>
+
+            <h3 class="list-h backers-h">Supported by</h3>
+            <ul class="backers">
+              <li>MeitY GENESIS, Government of India</li>
+              <li>IIM Udaipur incubator</li>
+              <li>IIT Hyderabad</li>
+              <li>T-Hub</li>
+              <li>STPI</li>
+              <li>NVIDIA Inception</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="list-h">The next eight weeks</h3>
+            <ol class="plan">
+              <li><span class="plan-weeks">Weeks 1–2</span><span>Map one cluster of 20 to 30 Kheyti greenhouses, interview 15 farmers and meet 10 buyers in Hyderabad.</span></li>
+              <li><span class="plan-weeks">Weeks 3–6</span><span>Run three paid collection runs for two buyers and log every km, kg, crate and rupee.</span></li>
+              <li><span class="plan-weeks">Weeks 7–8</span><span>Show the per-kg numbers and decide whether to continue.</span></li>
+            </ol>
+
+            <div class="stops">
+              <h3>We'll stop if</h3>
+              <ul>
+                <li>no crop makes money after collection and grading,</li>
+                <li>no buyer commits volume at a weekly rate, or</li>
+                <li>fewer than 8 in 10 booked farmers hand over their produce on time.</li>
+              </ul>
+              <div class="sign">
+                <span class="hand sign-name">Swamy</span>
+                <span class="sign-line">Founder, BiGeo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="sheet sheet-buyer contact" id="contact" aria-labelledby="contact-h">
+      <div class="perforation perforation-top" aria-hidden="true"><svg class="scissors"><use href="#scissors"/></svg></div>
+      <div class="wrap split">
+        <div>
+          <h2 id="contact-h">What we need now</h2>
+          <ul class="asks">
+            <li><strong>Two buyers in Hyderabad</strong> for three paid trial runs: quick-commerce sellers, restaurant groups or retail chains.</li>
+            <li><strong>20 to 30 Kheyti greenhouse farmers</strong> in one cluster near the city.</li>
+            <li><strong>People who've run agri-logistics</strong> and will tell us where this breaks.</li>
+          </ul>
+          <p class="small">If one cluster works, we repeat it cluster by cluster: around Hyderabad first, then wherever Kheyti farmers grow. Each new cluster should cost less to run than the last, because the routing and harvest data carry over.</p>
+        </div>
+        <dl class="contact-fields">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:admin@bigeo.in">admin@bigeo.in</a></dd>
+          </div>
+          <div>
+            <dt>WhatsApp, Telugu or English</dt>
+            <dd><a data-whatsapp href="https://wa.me/919390756095" rel="noopener">Message us</a></dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>Hyderabad, Telangana</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>BiGeo, Hyderabad</p>
+      <p>&copy; <span id="year">2026</span> BiGeo</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
